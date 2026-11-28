@@ -2,7 +2,7 @@
 
 A browsable wiki for **Rise of the Aeons**, a homebrew D&D 5e campaign set in a desert-and-jungle region where the Aeons, vast living aspects of reality, war with the gods.
 
-**[Open the codex](https://YOUR-USERNAME.github.io/YOUR-REPO-NAME/)**
+**[Open the codex](https://AlexKaszynski.github.io/rota-codex/)**
 
 ## What's inside
 
