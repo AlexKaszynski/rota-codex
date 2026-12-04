@@ -45,13 +45,13 @@ a:hover{color:#7fd8cc;border-bottom-color:currentColor}
   padding:9px 12px 9px 34px;font:inherit;font-size:14px;outline:none}
 .search input:focus{border-color:var(--teal-2);box-shadow:0 0 0 3px var(--teal-soft)}
 .search svg{position:absolute;left:28px;top:25px;width:15px;height:15px;color:var(--muted)}
-#results{display:none;margin:6px 0 0;max-height:46vh;overflow:auto;background:var(--panel);border:1px solid var(--line-2);border-radius:8px}
-#results.open{display:block}
-#results a{display:block;border:0;padding:8px 12px;color:var(--text);font-size:13.5px;border-bottom:1px solid var(--line)}
-#results a:hover,#results a.kb{background:var(--teal-soft)}
-#results small{display:block;color:var(--muted);font-size:12px;line-height:1.4;margin-top:2px}
-#results mark{background:none;color:var(--teal);font-weight:600}
-#results .none{padding:10px 12px;color:var(--muted);font-size:13px}
+:is(#results,#home-results){display:none;margin:6px 0 0;max-height:46vh;overflow:auto;background:var(--panel);border:1px solid var(--line-2);border-radius:8px}
+:is(#results,#home-results).open{display:block}
+:is(#results,#home-results) a{display:block;border:0;padding:8px 12px;color:var(--text);font-size:13.5px;border-bottom:1px solid var(--line)}
+:is(#results,#home-results) a:hover,:is(#results,#home-results) a.kb{background:var(--teal-soft)}
+:is(#results,#home-results) small{display:block;color:var(--muted);font-size:12px;line-height:1.4;margin-top:2px}
+:is(#results,#home-results) mark{background:none;color:var(--teal);font-weight:600}
+:is(#results,#home-results) .none{padding:10px 12px;color:var(--muted);font-size:13px}
 nav#nav{flex:1;overflow-y:auto;padding:8px 10px 20px;scrollbar-width:thin;scrollbar-color:var(--line-2) transparent}
 .nav-group{margin-top:8px}
 .nav-group>button{all:unset;cursor:pointer;display:flex;align-items:center;gap:10px;width:100%;box-sizing:border-box;padding:9px 12px;border-radius:8px;
@@ -241,6 +241,57 @@ ul.task-list{list-style:none;padding-left:4px}
 #lightbox img{max-width:96vw;max-height:86vh;object-fit:contain;border-radius:6px;box-shadow:0 20px 60px rgba(0,0,0,.6)}
 #lightbox p{color:var(--text-2);font-size:14px;margin:14px 0 0;max-width:800px;text-align:center}
 
+/* ---------- Home ---------- */
+.nav-home{display:flex;align-items:center;gap:10px;margin:4px 0 2px;padding:9px 12px;border:0;border-radius:8px;
+  font-family:var(--display);font-size:13px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:#cfd6cf}
+.nav-home .ico{width:17px;height:17px;color:var(--moss)}
+.nav-home:hover{color:#cfd6cf;background:rgba(255,255,255,.03)}
+.nav-home.active{color:#eaf6f3;background:var(--teal-soft)}
+.page.home{max-width:1000px}
+.home-hero{text-align:center;padding:34px 0 34px;margin-bottom:30px;border-bottom:1px solid var(--line);position:relative}
+.home-hero::after{content:"";position:absolute;left:50%;bottom:-1px;width:120px;height:2px;margin-left:-60px;background:linear-gradient(90deg,var(--teal),var(--moss))}
+.home-sigil{display:block;width:68px;height:68px;margin:0 auto 14px}
+.page .home-kicker{font-family:var(--display);font-size:12.5px;letter-spacing:.3em;text-transform:uppercase;color:var(--moss);margin:0 0 6px}
+.home-title{font-family:var(--display);font-weight:600;font-size:52px;letter-spacing:.06em;line-height:1.1;margin:0;color:#f0f2ec}
+.page .home-tag{font-family:var(--serif);font-size:20px;line-height:1.5;color:var(--text-2);max-width:36em;margin:14px auto 28px}
+.home-search{position:relative;max-width:640px;margin:0 auto}
+.home-search input{width:100%;background:var(--panel);border:1px solid var(--line-2);color:var(--text);border-radius:14px;
+  padding:16px 56px 16px 52px;font:inherit;font-size:17px;outline:none;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+.home-search input:focus{border-color:var(--teal-2);box-shadow:0 0 0 4px var(--teal-soft),0 10px 30px rgba(0,0,0,.25)}
+.home-search>svg{position:absolute;left:19px;top:19px;width:20px;height:20px;color:var(--muted);pointer-events:none}
+.home-search kbd{position:absolute;right:16px;top:15px;font:600 12px var(--sans);color:var(--muted);border:1px solid var(--line-2);border-radius:6px;padding:3px 8px;background:var(--bg-2)}
+.home-search input:focus~kbd,.home-search input:not(:placeholder-shown)~kbd{display:none}
+#home-results{position:absolute;left:0;right:0;top:calc(100% + 8px);z-index:10;margin:0;max-height:55vh;text-align:left;box-shadow:0 18px 40px rgba(0,0,0,.45)}
+.page .home-try{margin:16px 0 0;font-size:13px;color:var(--muted)}
+.home-try span{font-size:11px;letter-spacing:.16em;text-transform:uppercase;margin-right:6px}
+.home-try .tag{cursor:pointer;font-family:var(--sans);margin:3px 2px}
+.home-try .tag:hover{color:#8fe0d5;border-color:rgba(63,184,169,.45)}
+a.home-latest{display:flex;flex-direction:column;gap:4px;padding:22px 26px;margin:0 0 6px;border:1px solid var(--line-2);border-radius:var(--radius);color:var(--text);
+  background:linear-gradient(135deg,rgba(63,184,169,.11),rgba(163,148,99,.06) 60%,var(--bg-2));transition:border-color .15s,transform .15s}
+a.home-latest:hover{color:var(--text);border-color:var(--teal-2);transform:translateY(-1px);box-shadow:0 8px 24px rgba(0,0,0,.25)}
+.home-label{font-size:11px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--teal)}
+a.home-latest b{font-family:var(--serif);font-size:28px;line-height:1.2;color:#f0f2ec}
+.home-desc{display:block;color:var(--text-2);font-size:14px;line-height:1.55}
+a.home-latest .home-desc{font-family:var(--serif);font-size:19px;line-height:1.5}
+.home-go{font-size:13px;font-weight:600;color:var(--teal);margin-top:4px}
+.home-go::after{content:" \203A"}
+.topic-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px;margin:0 0 10px}
+.topic-grid.small{grid-template-columns:repeat(auto-fill,minmax(190px,1fr))}
+a.topic{display:flex;flex-direction:column;gap:4px;padding:16px 18px;border:1px solid var(--line);border-radius:var(--radius);color:var(--text);
+  background:linear-gradient(180deg,var(--panel),var(--bg-2));transition:border-color .15s,transform .15s}
+a.topic:hover{color:var(--text);border-color:var(--teal-2);transform:translateY(-1px);box-shadow:0 8px 24px rgba(0,0,0,.25)}
+.topic-kicker{font-size:10.5px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--moss)}
+a.topic b{font-family:var(--serif);font-size:20px;line-height:1.2;color:#eef1ea}
+a.topic .home-desc{font-size:13.5px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.topic-grid.small .home-desc{-webkit-line-clamp:2}
+.party-strip{display:grid;grid-template-columns:repeat(6,1fr);gap:12px;margin:0 0 10px}
+.party-strip a{display:flex;flex-direction:column;align-items:center;gap:2px;border:0;color:var(--text);text-align:center}
+.party-strip a:hover{color:var(--text)}
+.party-strip .portrait{display:block;width:100%;height:auto;aspect-ratio:1;border-radius:12px;margin-bottom:6px;transition:border-color .15s,transform .15s}
+.party-strip a:hover .portrait{border-color:var(--teal-2);transform:translateY(-2px)}
+.party-strip b{font-size:14px}
+.party-strip small{font-size:12px;color:var(--muted)}
+
 /* responsive */
 @media (max-width:980px){
   #sidebar{transform:translateX(-100%);transition:transform .25s}
@@ -251,6 +302,11 @@ ul.task-list{list-style:none;padding-left:4px}
   .stat-row{grid-template-columns:repeat(3,1fr)}
   figure.fig.thumb{float:none;width:auto;margin:0 0 14px}
   .profile-head{flex-direction:column}
+  .home-title{font-size:38px}
+  .home-search kbd{display:none}
+  .home-search input{padding-right:16px;font-size:16px}
+  .home-hero{padding-top:6px}
+  .party-strip{grid-template-columns:repeat(3,1fr)}
 }
 @media print{
   #sidebar,#menu-btn,#toc,.pager,.to-top{display:none !important}
@@ -263,7 +319,7 @@ ul.task-list{list-style:none;padding-left:4px}
 <body>
 <button aria-label="Menu" id="menu-btn"><svg fill="none" height="20" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24" width="20"><path d="M4 7h16M4 12h16M4 17h16"></path></svg></button>
 <aside id="sidebar">
-<div class="brand"><a href="#plot-recent">
+<div class="brand"><a href="#home">
 <svg class="sigil" fill="none" viewbox="0 0 48 48"><circle cx="24" cy="24" r="21" stroke="#7d7146" stroke-width="1.5"></circle><circle cx="24" cy="24" opacity=".8" r="14.5" stroke="#3fb8a9" stroke-width="1.2"></circle><path d="M24 4v40M4 24h40M9.9 9.9l28.2 28.2M38.1 9.9 9.9 38.1" opacity=".45" stroke="#3fb8a9" stroke-width=".8"></path><path d="M24 12 33 24 24 36 15 24Z" fill="#3fb8a9" fill-opacity=".18" stroke="#a39463" stroke-width="1.3"></path><circle cx="24" cy="24" fill="#a39463" r="2.6"></circle></svg>
 <div><div class="brand-title">Rise of the Aeons</div><div class="brand-sub">Campaign Codex</div></div></a></div>
 <div class="search">
@@ -278,17 +334,87 @@ ul.task-list{list-style:none;padding-left:4px}
 </div>
 </aside>
 <main id="main">
+<section class="page home" data-group="Home" data-label="Home" data-nav="none" data-sub="" id="home">
+<header class="home-hero">
+<svg aria-hidden="true" class="home-sigil" fill="none" viewbox="0 0 48 48"><circle cx="24" cy="24" r="21" stroke="#7d7146" stroke-width="1.5"></circle><circle cx="24" cy="24" opacity=".8" r="14.5" stroke="#3fb8a9" stroke-width="1.2"></circle><path d="M24 4v40M4 24h40M9.9 9.9l28.2 28.2M38.1 9.9 9.9 38.1" opacity=".45" stroke="#3fb8a9" stroke-width=".8"></path><path d="M24 12 33 24 24 36 15 24Z" fill="#3fb8a9" fill-opacity=".18" stroke="#a39463" stroke-width="1.3"></path><circle cx="24" cy="24" fill="#a39463" r="2.6"></circle></svg>
+<p class="home-kicker">Campaign Codex</p>
+<h1 class="home-title">Rise of the Aeons</h1>
+<p class="home-tag">A homebrew D&amp;D 5e campaign set in a desert-and-jungle region where the Aeons, vast living aspects of reality, war with the gods.</p>
+<div class="home-search" role="search">
+<svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg>
+<input aria-label="Search the codex" autocomplete="off" id="home-q" placeholder="Search characters, places and Aeons" type="search"/>
+<kbd>/</kbd>
+<div id="home-results"></div>
+</div>
+<p class="home-try"><span>Try</span> <button class="tag" data-q="Coppernicus" type="button">Coppernicus</button> <button class="tag" data-q="Finality" type="button">Finality</button> <button class="tag" data-q="Devil of the Dunes" type="button">Devil of the Dunes</button> <button class="tag" data-q="Master of the Keep" type="button">Master of the Keep</button> <button class="tag" data-q="Fenmark" type="button">Fenmark</button></p>
+</header>
+<a class="home-latest" data-page="plot-recent" href="#plot-recent">
+<span class="home-label">Latest</span>
+<b>What Happened Most Recently</b>
+<span class="home-desc">The latest session and where things stand.</span>
+<span class="home-go">Read the recap</span>
+</a>
+<h2 id="home-start">Start Here</h2>
+<div class="topic-grid">
+<a class="topic" data-page="plot-story" href="#plot-story"><span class="topic-kicker">Plot</span><b>The Story So Far</b><span class="home-desc">Every session in full, grouped by arc.</span></a>
+<a class="topic" data-page="plot-summary" href="#plot-summary"><span class="topic-kicker">Plot</span><b>Overall Summary</b><span class="home-desc">The whole campaign, condensed arc by arc.</span></a>
+<a class="topic" data-page="plot-timeskip" href="#plot-timeskip"><span class="topic-kicker">Plot</span><b>The Time Skip</b><span class="home-desc">What each character did during the two months after the Keep.</span></a>
+<a class="topic" data-page="char-aeons" href="#char-aeons"><span class="topic-kicker">Characters</span><b>The Aeons</b><span class="home-desc">The living aspects of reality at war with the gods.</span></a>
+</div>
+<h2 id="home-party">The Party</h2>
+<div class="party-strip">
+<a href="#char-doug"><span class="portrait"><img alt="Doug" loading="lazy" src="assets/portrait-doug.jpg"/></span><b>Doug</b><small>Gnome Wizard</small></a>
+<a href="#char-snowclaw"><span class="portrait"><img alt="Snow Claw" loading="lazy" src="assets/portrait-snowclaw.jpg"/></span><b>Snow Claw</b><small>Tabaxi Ranger</small></a>
+<a href="#char-mayhven"><span class="portrait"><img alt="Mayhven" loading="lazy" src="assets/portrait-mayhven.jpg"/></span><b>Mayhven</b><small>Human Wizard</small></a>
+<a href="#char-naurdurr"><span class="portrait"><img alt="Naurdurr" loading="lazy" src="assets/portrait-naurdurr.jpg"/></span><b>Naurdurr</b><small>Dwarf Cleric</small></a>
+<a href="#char-draig"><span class="portrait"><img alt="Draig" loading="lazy" src="assets/portrait-draig.jpg"/></span><b>Draig</b><small>Dragonborn Paladin</small></a>
+<a href="#char-thiccles"><span class="portrait"><img alt="Thiccles" loading="lazy" src="assets/portrait-thiccles.jpg"/></span><b>Thiccles</b><small>Elf Bard</small></a>
+</div>
+<h2 id="home-popular">Popular Topics</h2>
+<div class="topic-grid small">
+<a class="topic" data-page="world-overview" href="#world-overview"><span class="topic-kicker">World</span><b>Map and Region</b><span class="home-desc">The campaign map and where everything sits.</span></a>
+<a class="topic" data-page="world-prophecy" href="#world-prophecy"><span class="topic-kicker">World</span><b>The Prophecy of Aeons</b><span class="home-desc">The nine lines and the dungeon rooms they became.</span></a>
+<a class="topic" data-page="world-keep" href="#world-keep"><span class="topic-kicker">World</span><b>Hyppolemptos' Keep</b><span class="home-desc">The fortress city on the edge of the Sai Wastes.</span></a>
+<a class="topic" data-page="world-dungeon" href="#world-dungeon"><span class="topic-kicker">World</span><b>The Prophecy Dungeon</b><span class="home-desc">The rooms beneath the Keep, from the Gate to the Core.</span></a>
+<a class="topic" data-page="char-supporting" href="#char-supporting"><span class="topic-kicker">Characters</span><b>Supporting Characters</b><span class="home-desc">Allies, patrons, merchants and quest givers.</span></a>
+<a class="topic" data-page="char-antagonists" href="#char-antagonists"><span class="topic-kicker">Characters</span><b>Antagonists</b><span class="home-desc">Villains and hostile powers.</span></a>
+<a class="topic" data-page="world-factions" href="#world-factions"><span class="topic-kicker">World</span><b>Groups and Factions</b><span class="home-desc">The guilds, orders and cults the party has met.</span></a>
+<a class="topic" data-page="inv-quests" href="#inv-quests"><span class="topic-kicker">Inventory</span><b>Quests and Threads</b><span class="home-desc">The quests and threads still in play.</span></a>
+<a class="topic" data-page="inv-items" href="#inv-items"><span class="topic-kicker">Inventory</span><b>Character Items</b><span class="home-desc">What each character carries.</span></a>
+<a class="topic" data-page="rules-house" href="#rules-house"><span class="topic-kicker">Rules</span><b>House Rules</b><span class="home-desc">Agility Class, Damage Reduction and the table's other rules.</span></a>
+</div>
+<div class="dm-only home-dm">
+<h2 id="home-dm">DM Reference</h2>
+<div class="topic-grid">
+<a class="topic" data-page="dm-canon" href="#dm-canon"><span class="topic-kicker">DM</span><b>Worldbuilding Canon</b><span class="home-desc">Settled canon from the worldbuilding Q&amp;A.</span></a>
+<a class="topic" data-page="dm-threads" href="#dm-threads"><span class="topic-kicker">DM</span><b>Open Threads</b><span class="home-desc">Questions still waiting on an answer.</span></a>
+</div>
+</div>
+</section>
 <section class="page" data-group="Plot" data-label="What Happened Most Recently" data-sub="" id="plot-recent">
 <header class="page-head">
 <p class="eyebrow">Plot</p>
 <h1>What Happened Most Recently</h1>
-<p class="lede">Two months after Session 27, the Keep is rebuilding under a new Master and the party is regrouping. Session 27 closed the Keep arc: the Master of the Keep was driven off, the Preservation artifact was returned to its pedestal, and the Aeon of Preservation turned aside the Pathstrider of Destruction's final blow.</p>
+<p class="lede">Session 28 ended mid-fight. After the two-month time skip, the party went back through Mayhven's portals into Tower's lair to recover Coppernicus, and the battle with Tower the Beholder is still going.</p>
 </header>
 <div class="grid">
-<div class="card"><h4>Last session</h4><p><b>Session 27</b>, The Immovable and the Unstoppable</p></div>
-<div class="card"><h4>Where</h4><p><a href="#world-keep">Hyppolemptos' Keep</a>, from the Blackstone Tower to the town square</p></div>
-<div class="card"><h4>Since then</h4><p><a href="#plot-timeskip">A two-month time skip</a></p></div>
+<div class="card"><h4>Last session</h4><p><b>Session 28</b>, Return to Tower's Lair</p></div>
+<div class="card"><h4>Where</h4><p>Tower's lair, through portal 4 of the Nihility room</p></div>
+<div class="card"><h4>Since then</h4><p>Nothing yet: Session 29 picks up mid-combat</p></div>
 </div>
+<h2 id="recent-s28">Session 28: Return to Tower's Lair</h2>
+<p>The session opened at the end of a meeting in the Guild Hall, with each player recapping their character's time skip. Snow Claw proposed hunting <a href="#char-antagonists/devil-of-the-dunes">the Devil of the Dunes</a>, but Doug argued for going back for <a href="#char-supporting/coppernicus">Coppernicus</a>, and for the loot in the Beholder's lair over the quest's flat 400 gold. The party rode a pulley down to the Core, and Mayhven's Voidtongue opened the way through the Nihility room straight into <a href="#char-antagonists/tower-the-beholder">Tower</a>'s lair.</p>
+<p>A laser-bored tunnel now runs to the heart of the lair, where Coppernicus's crumpled body hung in a birdcage. Tower flung the cage into the alcoves above ("It's too bad he stopped wiggling a few weeks back"), and Doug caught it in a Resilient Sphere. In the fight that followed, the antimagic cone shut down the first wave of spells, Fireballs from Doug and Mayhven drove Tower into the tunnels above the hallways, Tower named Naurdurr "Gabagool," two Spectators burst from a chest, and Tower set off gunpowder barrels he had prepared for the party's return. Doug and Snow Claw are down, Draig is paralyzed, and Tower, badly hurt, is chasing Naurdurr down a side corridor. <a href="#plot-story/s28">Full detail in The Story So Far.</a></p>
+<aside class="callout dm-only"><p class="callout-title">DM Notes</p><p>Tower is at 25 of 199 hit points. The party was level 9 this session, though Mayhven did not fully level up.</p></aside>
+<h2 id="recent-state">Where Things Stand</h2>
+<ul>
+<li>The party is mid-battle in Tower's lair, reached through portal 4 in the Nihility room.</li>
+<li>Tower is badly hurt and chasing Naurdurr down a side corridor. Two Spectators fight alongside him, and gunpowder barrels are scattered around the lair.</li>
+<li>Doug and Snow Claw are down, and Thiccles is healing Snow Claw. Draig is paralyzed, and Mayhven is badly hurt.</li>
+<li>Coppernicus's body is in its birdcage in the alcove above the hallways. Tower says he stopped moving a few weeks ago.</li>
+<li>The Preservation artifact sits in its pedestal in the Core, on the dungeon floor beneath the Keep.</li>
+<li>The Devil of the Dunes quest is still open to Snow Claw, and the Master of the Keep is still at large.</li>
+</ul>
 <h2 id="recent-now">Two Months Later</h2>
 <p>Two months have passed since the battle. <a href="#char-supporting/master-oren">Master Oren</a> is the new Master of the Keep, the Blackstone Tower has become a library, and the city is rebuilding. Each member of the party spent the time skip chasing their own goal:</p>
 <ul>
@@ -301,7 +427,7 @@ ul.task-list{list-style:none;padding-left:4px}
 </ul>
 <p>Elsewhere in the Keep, an assistant Scryer from the High Council arrived with a group of new diviners from the Holy Capitol (see <a href="#char-other/assistant-scryer">the assistant Scryer</a>). The Otyugh vanished into the sewers.</p>
 <p><a href="#plot-timeskip">Read the full time skip stories.</a></p>
-<h2 id="recent-s27">Session 27: The Immovable and the Unstoppable</h2>
+<h2 id="recent-s27">The Session Before: Session 27, The Immovable and the Unstoppable</h2>
 <p>The party picked up where <a href="#plot-story/s26">Session 26</a> left off, mid battle with <a href="#char-antagonists/master-of-the-keep">the Master of the Keep</a> on the battlements of the Blackstone Tower. They pressed the fight until the Master, bloodied to half his health, broke off and fled.</p>
 <p>There was no time to rest. Out over the Keep, <a href="#char-antagonists/pathstrider-of-destruction">the Pathstrider of Destruction</a> had arrived and was tearing at the city with enormous, destructive spells, while <a href="#char-antagonists/devil-of-the-dunes">the Devil of the Dunes</a> flew overhead and added to the havoc. The party grabbed <a href="#inv-items/preservation-artifact">the Preservation artifact</a> and made a run for the pedestal at the center of town, remembering the charge the Aeon of <a href="#char-aeons/preservation">Preservation</a> had given Mayhven in <a href="#plot-story/s25">Session 25</a>: when destruction looms, unite the shard with the whole.</p>
 <p>The run itself played out as a board game across the table model of the Keep, in the style of Lego Heroica. Step by step, the party passed skill checks to advance through the burning streets, carrying the artifact closer to the center of town with destruction raining down around them.</p>
@@ -318,17 +444,6 @@ ul.task-list{list-style:none;padding-left:4px}
 <p>After the clash, the Master fled east toward the Capitol under a new face, and the Hidden Hand sent Saint Dhunsi to the Keep, posing as the assistant Scryer. Most of the Order of the Lamplight who could not be rehabilitated are held in the prison in the cleared dungeon's entrance staircase, and a handful were exiled on foot into the western dunes. See <a href="#plot-timeskip/ts-world-events">Time Skip World Events</a>.</p>
 <p>The Master fled after reaching half health, matching the Session 27 plan's intent that he survive humiliated rather than die. Equilibrium did not appear. The Devil of the Dunes survived corrupted and returned to the dunes, deliberately left open as a future thread, possibly tied to Cloak, Stagger, and the Warforged's unresolved Ashfold story. With all nine prophecy lines resolved before this session, what follows is the party's next campaign chapter rather than a return to the prophecy structure. The plan also flagged this as a reasonable point for a level up.</p>
 </aside>
-<h2 id="recent-state">Where Things Stand</h2>
-<ul>
-<li>The Preservation artifact is back in its pedestal, now on the dungeon floor several hundred feet beneath the Keep.</li>
-<li>The Master of the Keep fled the battlements once bloodied. His whereabouts are unknown.</li>
-<li>The Pathstrider of Destruction is gone, consumed in its own blast.</li>
-<li>The <a href="#char-antagonists/devil-of-the-dunes">Devil of the Dunes</a>, corrupted by Destruction, is at large in the Sai Wastes.</li>
-<li>The Keep stands, damaged, and begins to rebuild.</li>
-<li>The party enters a two-month <a href="#plot-timeskip">time skip</a>.</li>
-</ul>
-<h2 id="recent-before">The Session Before: Session 26</h2>
-<p>Still locked in the Keep's cells, the party broke out with Thiccles' smuggled flute and a Vicious Mockery trick, freed Clank and Stagger, and climbed the Blackstone Tower in looted guard robes. On the third floor they found the Master mid ritual on the battlements with the artifact held aloft in a cyclone. Doug's Fireball turned the ritual's wind to fire, Thiccles carried the artifact clear, and the Master answered with claws and a scroll cast Fireball as the session ended mid battle. <a href="#plot-story/s26">Full detail in The Story So Far.</a></p>
 </section>
 <section class="page" data-group="Plot" data-label="Overall Summary" data-sub="" id="plot-summary">
 <header class="page-head">
@@ -812,7 +927,7 @@ ul.task-list{list-style:none;padding-left:4px}
 <section class="page" data-group="Plot" data-label="The Story So Far" data-sub="" id="plot-story">
 <header class="page-head"><p class="eyebrow">Plot</p><h1>The Story So Far</h1>
 <p class="lede">Every session in full, from Seepn Barrow to the fall of the Pathstrider, grouped by arc.</p>
-<p><a class="tag teal" href="#plot-story/arc-1">Arc 1</a> <a class="tag teal" href="#plot-story/arc-2">Arc 2</a> <a class="tag teal" href="#plot-story/arc-3">Arc 3</a> <a class="tag teal" href="#plot-story/arc-4">Arc 4</a> <a class="tag teal" href="#plot-story/arc-5">Arc 5</a> <a class="tag teal" href="#plot-story/arc-6">Arc 6</a></p></header>
+<p><a class="tag teal" href="#plot-story/arc-1">Arc 1</a> <a class="tag teal" href="#plot-story/arc-2">Arc 2</a> <a class="tag teal" href="#plot-story/arc-3">Arc 3</a> <a class="tag teal" href="#plot-story/arc-4">Arc 4</a> <a class="tag teal" href="#plot-story/arc-5">Arc 5</a> <a class="tag teal" href="#plot-story/arc-6">Arc 6</a> <a class="tag teal" href="#plot-story/arc-7">Arc 7</a></p></header>
 <h2 id="arc-1">Arc 1: Seepn Barrow and the First Dungeon</h2>
 <div class="timeline">
 <article class="session" id="s0">
@@ -1032,6 +1147,14 @@ ul.task-list{list-style:none;padding-left:4px}
 <p>A Beholder rose from the sand. It had made its lair within the ancient dungeon room whose bounds had been broken down by time, linked to the dungeon beneath <a href="#world-keep">the Keep</a> through the portal frames. Its eyestalks cast Darkness, Hold Person, Crown of Madness, Telekinesis, Enlarge/Reduce, and Desiccate at third level. The rest cast Fire Rays.</p>
 <p>The Beholder went by <a href="#char-antagonists/tower-the-beholder">Tower</a>. He spoke in a Gollum-like whisper, splitting the party within his lair by leading them down separate corridors with whispers and tricks of light. He gave each of them a nickname: <a href="#char-thiccles">Thiccles</a> became Pointless, <a href="#char-doug">Doug</a> became Depends, <a href="#char-supporting/coppernicus">Coppernicus</a> (the young copper dragon he had taken as entertainment) became Lunch, <a href="#char-snowclaw">Snow Claw</a> became Kitty Litter, <a href="#char-mayhven">Mayhven</a> became Losty. He used the captive copper dragon as a plaything, causing it great fear and distress.</p>
 <p class="dm-only">If the party ever retrieved Coppernicus, the young dragon would carry trauma related to eyes.</p>
+<aside class="callout warn"><p class="callout-title">Incomplete record</p><p>What follows is the DM's rough recollection of this session, pieced together from notes and sketches of who went where. It is incomplete, and the details, especially the exact timing, are not confirmed.</p></aside>
+<p><a href="#char-thiccles">Thiccles</a>, <a href="#char-doug">Doug</a> (with <a href="#char-supporting/coppernicus">Coppernicus</a>), <a href="#char-snowclaw">Snow Claw</a> and <a href="#char-mayhven">Mayhven</a> were present for this session. <a href="#char-naurdurr">Naurdurr</a> and <a href="#char-draig">Draig</a> were absent.</p>
+<p>The party entered through the portal frame into a large chamber with debris in the middle, the central room. It appeared to have several pathways extending out from the middle, some of them blocked with debris. Around the room were lots of artifacts, armor pieces, statues, and bits and bobs taken from previous adventuring parties, strung up like trophies. They heard giggling as they entered.</p>
+<p>Mayhven decided to do some exploring. She initially went down a hallway and took a right, where she found a corpse with a previous quest ledger that mentioned a beholder, as well as what appeared to be a tunnel exit to sunlight above. She then went around into the Beholder's actual resting area, finding more trophies, went back to the middle, cast some spells, and then fled toward the exit portal. She was one of the party members who got knocked out during the escape sequence.</p>
+<p>Coppernicus was almost immediately snatched up and thrown into the rafters of the large cave, and unfortunately was not seen again. Doug chased after him, and eventually the Beholder showed itself, using telekinesis on random objects and columns to block off pathways and mess with the party. Around the side hallways there were statues holding shields, as well as lots of glittery objects. These gave Tower lots of perception advantages and extended the range of his eye rays down those hallways, since he could angle his rays off of them.</p>
+<p>Snow Claw also went after Doug, inspecting the same statues, and got into a very close scuffle with the Beholder, jumping up to him and grabbing onto his jaw with a knife, but was ultimately thrown back down. She managed to drag some of the party through the exit portal as they were escaping.</p>
+<p>Thiccles was quite lost. He got separated very quickly when he ran down a hallway chasing the Beholder's laughter, got trapped in a room for a bit, and was charmed by the Beholder. Then, while the Beholder was distracted by Doug in another room, who was getting around a blocked-off hallway, Thiccles snapped out of it and crept to the exit, managing to pull in the rest of the party.</p>
+<p>For the most part, Tower was pranking the party, playing tricks on them, and just being a menace. He threw people and objects around and cast eye rays and death beams. He was very distracted by shiny objects and noises: Thiccles managed to distract him with a mocking Dissonant Whispers spell, cast to sound like it was coming from another room, and made his escape. Toward the end, Tower also tried to prevent the party from escaping by using his antimagic ray, which kept the portal from activating for a time, but the party managed to escape, without Coppernicus.</p>
 <p>The session ended with the party extracting from Tower's lair, only two of the members conscious at the time.</p>
 </article>
 <article class="session" id="s20">
@@ -1135,6 +1258,26 @@ ul.task-list{list-style:none;padding-left:4px}
 <p>Remembering Preservation's charge from Session 25, to unite the shard with the whole when destruction looms, the party carried the artifact toward the pedestal at the center of town. The run was played as a board game on the table model of the Keep, in the style of Lego Heroica: the players advanced step by step, passing skill checks to move further through the burning streets.</p>
 <p>As they reached the pedestal, the Pathstrider visibly consumed itself, turning into a magical bomb that fell toward the city. The party slammed the artifact down. The pedestal platform fell back to the dungeon floor several hundred feet below, and a rising bubble of <a href="#char-aeons/preservation">Preservation</a> swelled up from the artifact to meet the destructive force. It counteracted the blast and dissipated the energy, sending it spiraling back out over the desert. The Keep was saved. The Devil of the Dunes, visibly corrupted by Destruction, escaped into the desert. The loot from the battle was split among the party.</p>
 <p>The session closed the Keep arc and led into the <a href="#plot-timeskip">time skip</a>.</p></article>
+</div>
+<h2 id="arc-7">Arc 7: Return to Tower's Lair</h2>
+<div class="timeline">
+<article class="session" id="s28">
+<div class="session-head"><span class="session-num">Session 28</span><h3>Return to Tower's Lair</h3></div>
+<p>The party regrouped at the Guild Hall after the <a href="#plot-timeskip">time skip</a>, chose Coppernicus over the Devil of the Dunes, and went back through Mayhven's portals into <a href="#char-antagonists/tower-the-beholder">Tower</a>'s lair. The session ended mid-battle, with neither side finished.</p>
+<aside class="callout warn"><p class="callout-title">Incomplete record</p><p>This entry is the DM's recollection of the session. Past the opening turns it isn't in action order, and it may not include everyone's actions.</p></aside>
+<p>The session started off at the end of a Guild Hall meeting, a recap where everyone gave their character's own time skip story. Then the party decided what to do. <a href="#char-snowclaw">Snow Claw</a> suggested her hunt quest, where the party would go out and hunt down <a href="#char-antagonists/devil-of-the-dunes">the Devil of the Dunes</a>. Several others agreed until <a href="#char-doug">Doug</a> raised his concerns about <a href="#char-supporting/coppernicus">Coppernicus</a>, his dragon, and the Beholder's lair. He also said that the Beholder's lair would potentially have more loot than the flat 400 gold offered by the Devil of the Dunes quest. So the party agreed.</p>
+<p>They went down to the Core, the Finality dungeon room, using a pulley system. <a href="#char-mayhven">Mayhven</a> activated the Voidtongue speech she had been using before and opened up the portal to the Nihility room. Not wanting to waste any spell slots, it seems, she opened the portal to Tower's lair directly and immediately hopped through. Without hesitation, everyone else followed.</p>
+<p>Tower's lair was as before, minus some changes. Previously, the party had narrowly escaped with their lives from a small room reached by some back hallways through the Beholder's lair. This time, however, when they entered, there was a large bore-cut hole straight to the central area of the lair, with some of it extending behind them, as though a giant laser had cut through. Dangling from a chain in a birdcage in the central room was a crumpled, slightly glistening brown figure.</p>
+<p>Doug immediately ran forward to see if it was what he thought it was, and Tower snatched the cage up, giggling gleefully: "Oh, I didn't realize you would come from the other one, but no matter. You're back for your lunch. It's too bad he stopped wiggling a few weeks back." As he threw the cage upward, Doug, using his new War Caster feat, cast Resilient Sphere around the cage as a reaction, preventing Coppernicus's body from sustaining any harm or damage.</p>
+<p>Combat started immediately. The party ran forward into the central room. Doug looked up to see where the cage might have been flung and was instead met with the Beholder staring back at him through the gloom, its antimagic cone already active on him, preventing him from using any spells. So he brandished his staff at it. <a href="#char-draig">Draig</a> followed suit, as did Snow Claw, but each was met with the Beholder's antimagic gaze, something they had seemingly forgotten about since last time. As everyone got a hold of their surroundings, Mayhven again went into the back hallways and corridors, since that had served her well last time, and she knew better than to stare the Beholder straight in the face with its antimagic cone. Tower, meanwhile, grabbed Doug with telekinesis on his turn and flung him up to the cavern alcove above the hallways, where he had flung Coppernicus's cage.</p>
+<p>Draig distracted Tower from below, calling him names and insulting him. At one point Zone of Truth was cast on the Beholder, and he told the party that his flying was keeping him out of harm's reach, and that force damage would hurt him. Tower charmed Draig and shot at the others with a few eye rays in the meantime, using his legendary actions. While his gaze was diverted, Doug cast Fireball onto the Beholder, and Mayhven, from a side hallway just out of view, also cast Fireball onto him. He screamed in rage and focused three laser eyes directly onto Doug, who was knocked down almost instantly. He then fled backward into his caves, using the network of patchwork tunnels and crevices above the hallways. Throughout the fight, the party noticed that he was barely visible, behind three-quarters cover, through most of the hallways; they had to be almost directly underneath him to get a clear line of sight.</p>
+<p><a href="#char-naurdurr">Naurdurr</a> cast Insect Plague at the cornered Beholder as it stared down the long central hallway at the party. The Beholder cast magical Darkness on an advancing Gary, the celestial goat summoned by Draig, which kept him from seeing the party with his antimagic cone. Draig took this opportunity to fly up and stabilize Doug, bringing him back from the brink with Lay on Hands. Mayhven kept exploring the back hallways, while Snow Claw advanced into the swarm and attempted Burning Hands, but the Beholder's antimagic cone kept the fire from reaching him. Tower invented a name for Naurdurr, Gabagool, as Naurdurr kept trying to talk to him, having never seen the Beholder before, and kept trying to talk him down and get him to come down and talk to them. The Beholder was obviously more interested in eating them and disregarded these messages.</p>
+<p>At some point the Beholder flew back to the large cavernous space above the central area, where he could survey everyone below. He slammed Naurdurr against a wall, then grabbed a pre-prepared gunpowder barrel and exploded it on both <a href="#char-thiccles">Thiccles</a> and Naurdurr, who both took severe fire damage. Tower had been prepared for the party to come back through the portal, though he did not expect them to return through the exit portal. Nonetheless, he had many explosive barrels prepared.</p>
+<p>When Draig went to inspect a nearby chest, two Spectators popped out and paralyzed him with their eye beams, missing Doug. Doug decided something needed to be done about the Beholder before he could deal with Coppernicus, and turned to face the Beholder hovering 60 feet away. He Misty Stepped onto the Beholder and cast a touch spell (name to be confirmed), dealing some damage by touching him directly, then tried to jump off, but missed his foothold and hit the ground prone, taking 4d10 force damage from the fall.</p>
+<p>Snow Claw came back into the main room to shoot some arrows at him, which landed, and Mayhven shot another Fireball from her side corridor, this time from a different angle. One of the Spectators re-paralyzed Draig for another turn, and the second floated to the edge and paralyzed both Snow Claw and Doug. Tower was enraged and said something to the tune of "You fight fire with fire," then exploded another barrel on the three of them, causing Snow Claw and Doug (who failed automatically) to go down and Mayhven to take severe damage. Thiccles, who had hidden in a side corridor, ran out to heal Snow Claw, while Naurdurr ran down a side corridor to distract the Beholder.</p>
+<p>The session ended mid-combat, with Tower chasing Naurdurr down a side corridor. The party hasn't killed the Beholder, and the Beholder hasn't finished off the party. Coppernicus's body is still in its cage in the alcove above the hallways.</p>
+<aside class="callout dm-only"><p class="callout-title">DM Notes</p><p>Tower ended the session at 25 of 199 hit points. The party was level 9 this session, though Mayhven did not fully level up. Tower says Coppernicus stopped moving a few weeks ago, which is well past Raise Dead's 10-day window.</p></aside>
+</article>
 </div>
 </section>
 <section class="page" data-group="Characters" data-label="The Party" data-sub="" id="char-party">
@@ -4014,6 +4157,34 @@ ul.task-list{list-style:none;padding-left:4px}
 <p><strong>Guild Ranks:</strong> A Rank 3 adventurer can take 4-star quests and below. The <a href="#char-antagonists/devil-of-the-dunes">Devil of the Dunes</a> is an 8-star quest, which needs Rank 7.</p>
 <p><strong>Cover under Agility Class:</strong> Cover adds +2 (half) or +5 (three-quarters) to AC as normal. Sharpshooter ignores it.</p>
 <!--/TS:rules-->
+<!--DM-RULES-->
+<div class="dm-only">
+<h2 id="breakable-parts">Breakable Parts (DM only, in development)</h2>
+<p>For monstrous foes, players can target a specific body part, and enough damage breaks it, in the style of Monster Hunter. This is still being refined at the table.</p>
+<ul>
+<li><strong>Targeting a part:</strong> The attack roll must meet 1.5 times the monster's Agility Class. Tower's Agility Class is 12 (DR 4), so hitting his central eye takes an 18. Under consideration: a flat +5 instead, which matches three-quarters cover and stays gentler against high Agility Class. Sharpshooter's -5 stacks on top.</li>
+<li><strong>Break threshold:</strong> Track damage dealt to each targeted part. Suggested thresholds are about 10% of the monster's maximum HP for small parts (an eye, a horn) and about 20% for large parts (a wing, a tail). Damage to a part also counts against the monster's total HP.</li>
+<li><strong>Warning stage:</strong> At half the threshold, describe the damage ("the eye is cracked and weeping") so the players know they are close.</li>
+<li><strong>Broken:</strong> A broken part stops working until something in the story restores it, such as a long rest or regeneration. No flavor that switches it on and off mid-fight.</li>
+<li><strong>Tracking:</strong> List each part, its threshold and its damage so far on the initiative tracker.</li>
+<li><strong>Materials:</strong> A broken part can be harvested afterward for crafting materials or loot.</li>
+</ul>
+<aside class="callout"><p class="callout-title">Planned first use: the Devil of the Dunes</p><p>Horns (the source of its lightning; breaking them turns off the amplified area lightning), wings (as a wyvern, its wings are also its forelimbs; breaking them grounds it) and tail (a wyvern stinger; severing it yields loot).</p></aside>
+<h2 id="voidtongue-lexicon">Voidtongue Lexicon (DM only, in development)</h2>
+<p>Voidtongue versions of important spells, for the party and villains alike. Component meanings are listed where known.</p>
+<div class="table-wrap"><table class="data"><thead><tr><th>Phrase</th><th>Meaning</th><th>Components</th><th>Used by</th></tr></thead><tbody>
+<tr><td>Vome</td><td>Shows each frame's Aeon in Aeonic script</td><td>?</td><td><a href="#char-mayhven">Mayhven</a></td></tr>
+<tr><td>Mohk</td><td>See through a portal frame to the other side</td><td>?</td><td>Mayhven</td></tr>
+<tr><td>Oolah</td><td>Open a portal (with an Aeon's name)</td><td>?</td><td>Mayhven</td></tr>
+<tr><td>Iokaukhool</td><td>Speak with Dead in an area, reaching the soul</td><td>?</td><td><a href="#char-doug">Doug</a></td></tr>
+<tr><td>Yarrah Vbohk</td><td>Unknown</td><td>?</td><td>Mayhven's shadow copy</td></tr>
+<tr><td>KHRA-UUKAULAH</td><td>Time Remains Eternal: the time "bookmark"</td><td>Time-Eternal-Un-Return</td><td>Finality</td></tr>
+<tr><td>IVULAH-KARA-KHRA</td><td>(Imperative) Return into Time: the recall to the bookmark</td><td>Imperative-Return-Un-From/Out of-Time</td><td>Finality</td></tr>
+</tbody></table></div>
+<p>The two time phrases are the bookmark and recall Finality uses later in the campaign. More spells to come.</p>
+</div>
+<!--/DM-RULES-->
+
 </section>
 <section class="page dm-only" data-dm="1" data-group="DM" data-label="Worldbuilding Canon" data-sub="" id="dm-canon">
 <header class="page-head">
@@ -4408,7 +4579,11 @@ ul.task-list{list-style:none;padding-left:4px}
   const byId=Object.fromEntries(pages.map(p=>[p.id,p]));
   const nav=document.getElementById('nav');
   const groups={};
+  if(byId.home){ const h=document.createElement('a'); h.className='nav-home'; h.href='#home'; h.dataset.page='home';
+    h.innerHTML='<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 11 12 4l8.5 7"/><path d="M6 9.5V20h12V9.5"/><path d="M10 20v-5.5h4V20"/></svg>Home';
+    nav.appendChild(h); }
   pages.forEach(p=>{
+    if(p.dataset.nav==='none') return;
     const g=p.dataset.group||'Other';
     if(!groups[g]){
       const wrap=document.createElement('div');wrap.className='nav-group';wrap.dataset.group=g;
@@ -4462,7 +4637,7 @@ ul.task-list{list-style:none;padding-left:4px}
       const grp=byId[pid].dataset.group;
       document.querySelectorAll('.nav-group').forEach(g=>{if(g.dataset.group===grp)g.classList.remove('collapsed')});
       current=pid; buildToc(); buildPager(pid);
-      document.title=(byId[pid].dataset.label||'')+' · Rise of the Aeons';
+      document.title=pid==='home'?'Rise of the Aeons · Campaign Codex':(byId[pid].dataset.label||'')+' · Rise of the Aeons';
     }
     document.body.classList.remove('nav-open');
     requestAnimationFrame(()=>{
@@ -4487,6 +4662,7 @@ ul.task-list{list-style:none;padding-left:4px}
       const a=document.createElement('a');a.href='#'+current+'/'+h.id;a.textContent=h.textContent;a.dataset.t=h.id;toc.appendChild(a);});
   }
   function buildPager(pid){
+    if(pid==='home'){pager.innerHTML='';return;}
     const vis=order.filter(allowed), i=vis.indexOf(pid), prev=byId[vis[i-1]], next=byId[vis[i+1]];
     pager.innerHTML=(prev?`<a href="#${prev.id}"><small>Previous</small>${prev.dataset.label}</a>`:'<span style="flex:1"></span>')+
                     (next?`<a class="next" href="#${next.id}"><small>Next</small>${next.dataset.label}</a>`:'<span style="flex:1"></span>');
@@ -4524,10 +4700,13 @@ ul.task-list{list-style:none;padding-left:4px}
 
   // search
   const q=document.getElementById('q'), res=document.getElementById('results');
+  const hq=document.getElementById('home-q'), hres=document.getElementById('home-results');
   const idx=[];
   pages.forEach(p=>{
+    if(p.dataset.nav==='none') return;
     idx.push({page:p.id,label:p.dataset.label,where:p.dataset.group,el:p,title:true});
     p.querySelectorAll('h2,h3,.entity,.session').forEach(el=>{
+      if(el.matches('h3')&&el.closest('.entity,.session')) return; // the card itself is indexed
       const isBlock=el.matches('.entity,.session');
       const title=isBlock?(el.querySelector('h3,.session-num')?.textContent||''):el.textContent;
       const id=isBlock?el.id:(el.id||'');
@@ -4539,7 +4718,7 @@ ul.task-list{list-style:none;padding-left:4px}
     if(document.body.classList.contains('dm')) return el.textContent;
     const c=el.cloneNode(true); c.querySelectorAll('.dm-only').forEach(n=>n.remove()); return c.textContent;
   }
-  function run(){
+  function run(q,res){
     const term=q.value.trim().toLowerCase();
     if(term.length<2){res.classList.remove('open');res.innerHTML='';return;}
     const out=[];const seen=new Set();
@@ -4550,7 +4729,7 @@ ul.task-list{list-style:none;padding-left:4px}
       out.push({href:'#'+r.page+(r.anchor?'/'+r.anchor:''),title:r.label,sub:r.title?r.where:r.where}); }});
     // full text on pages
     pages.forEach(p=>{
-      if(!allowed(p.id)) return;
+      if(!allowed(p.id)||p.dataset.nav==='none') return;
       const t=textOf(p); const i=t.toLowerCase().indexOf(term);
       if(i>-1 && !seen.has(p.id+'/')){ seen.add(p.id+'/');
         const s=t.slice(Math.max(0,i-40),i+term.length+60).replace(/\s+/g,' ');
@@ -4559,10 +4738,23 @@ ul.task-list{list-style:none;padding-left:4px}
     res.innerHTML=out.slice(0,30).map(o=>`<a href="${o.href}">${esc(o.title)}${o.snip?`<small>…${esc(o.snip).replace(new RegExp(o.term.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'),'ig'),m=>'<mark>'+m+'</mark>')}…</small>`:(o.sub?`<small>${esc(o.sub)}</small>`:'')}</a>`).join('')||'<div class="none">No matches</div>';
     res.classList.add('open');
   }
-  q.addEventListener('input',run);
-  q.addEventListener('keydown',e=>{ if(e.key==='Enter'){const a=res.querySelector('a'); if(a){location.hash=a.getAttribute('href').slice(1); q.blur();}} if(e.key==='Escape'){q.value='';run();}});
-  res.addEventListener('click',()=>{res.classList.remove('open');});
-  document.addEventListener('keydown',e=>{ if(e.key==='/' && document.activeElement!==q){e.preventDefault();q.focus();} });
+  function wire(q,res){
+    if(!q||!res) return;
+    q.addEventListener('input',()=>run(q,res));
+    q.addEventListener('keydown',e=>{ if(e.key==='Enter'){const a=res.querySelector('a'); if(a){location.hash=a.getAttribute('href').slice(1); q.blur();}} if(e.key==='Escape'){q.value='';run(q,res);}});
+    res.addEventListener('click',()=>{res.classList.remove('open');});
+  }
+  wire(q,res); wire(hq,hres);
+  document.querySelectorAll('#home [data-q]').forEach(b=>b.onclick=()=>{hq.value=b.dataset.q;run(hq,hres);hq.focus();});
+  document.addEventListener('click',e=>{ if(hres&&!e.target.closest('.home-search,.home-try')) hres.classList.remove('open'); });
+  document.addEventListener('keydown',e=>{ if(e.key==='/' && document.activeElement!==q && document.activeElement!==hq){e.preventDefault();(current==='home'&&hq?hq:q).focus();} });
+
+  // home page: card blurbs come from each page's own lede, so they stay current
+  document.querySelectorAll('#home [data-page]').forEach(a=>{
+    const pg=byId[a.dataset.page]; if(!pg){a.remove();return;}
+    const d=a.querySelector('.home-desc'), l=pg.querySelector('.page-head .lede');
+    if(d&&l) d.textContent=l.textContent.replace(/\s+/g,' ').trim();
+  });
 
   show();
 })();
