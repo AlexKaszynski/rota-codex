@@ -1,6 +1,6 @@
 # Rise of the Aeons · Campaign Codex
 
-A browsable wiki for **Rise of the Aeons**, a homebrew D&D 5e campaign set in a desert-and-jungle region where the Aeons, vast living aspects of reality, war with the gods.
+A browsable wiki for **Rise of the Aeons**, a homebrew D&D 5e campaign set in the southeastern region of the Kalohk continent, nestled within the borders of the Holy Empire, where the Aeons, vast living aspects of reality, war with the Gods of the Material Plane.
 
 **[Open the codex](https://YOUR-USERNAME.github.io/YOUR-REPO-NAME/)**
 
