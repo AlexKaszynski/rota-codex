@@ -6,7 +6,7 @@ A browsable wiki for **Rise of the Aeons**, a homebrew D&D 5e campaign set in th
 
 ## What's inside
 
-- **Plot:** the latest session, a two-page overall summary, the two-month time skip, and every session in full, grouped by arc
+- **Plot:** the latest session, a quick summary, every session in full grouped by arc, and the two-month time skip
 - **Characters:** the party (with Lego portraits and stat blocks), the Aeons, allies, antagonists and everyone else
 - **World:** the map and region, the Prophecy of Aeons, every location the party has visited, and the factions
 - **Inventory:** each character's items, and the quests and threads still in play
